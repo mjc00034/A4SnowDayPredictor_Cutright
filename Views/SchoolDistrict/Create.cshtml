@@ -1,0 +1,40 @@
+﻿@model SchoolDistrict
+
+<h1>Add New School District</h1>
+
+<form asp-controller="SchoolDistrict" asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="State" class="form-label"></label>
+        <input asp-for="State" class="form-control" />
+        <span asp-validation-for="State" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NormalStartTime" class="form-label"></label>
+        <input asp-for="NormalStartTime" type="time"
+               class="form-control" />
+        <span asp-validation-for="NormalStartTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Create School District
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back to List
+    </a>
+
+</form>

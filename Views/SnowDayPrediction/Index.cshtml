@@ -1,0 +1,164 @@
+﻿@model List<A4SnowDayPredictor_Cutright.Models.SchoolDistrict>
+
+@{
+    ViewData["Title"] = "Snow Day Predictor";
+}
+
+<style>
+    .snow-page {
+        min-height: 80vh;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #eef8ff, #dcefff);
+        border-radius: 20px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .snow-card {
+        max-width: 650px;
+        margin: auto;
+        padding: 45px;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(70, 130, 180, 0.12);
+        text-align: center;
+    }
+
+    .snow-icon {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .snow-title {
+        color: #285b85;
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .snow-subtitle {
+        color: #71899c;
+        font-size: 16px;
+        margin-bottom: 35px;
+    }
+
+    .district-label {
+        display: block;
+        text-align: left;
+        color: #355f80;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .district-select {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #d6e9f7;
+        border-radius: 12px;
+        background: #f7fbff;
+        color: #355f80;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .district-select:focus {
+        outline: none;
+        border-color: #78b9e7;
+        box-shadow: 0 0 0 3px #dcefff;
+    }
+
+    .predict-button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #79b9e7, #4a91c7);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .predict-button:hover {
+        background: linear-gradient(135deg, #5aa7df, #347caf);
+        transform: translateY(-2px);
+    }
+
+    .snow-footer {
+        margin-top: 30px;
+        color: #8ca4b5;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 600px) {
+        .snow-card {
+            padding: 28px 20px;
+        }
+
+        .snow-title {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<div class="snow-page">
+    <div class="snow-card">
+
+        <div class="snow-icon">❄️</div>
+
+        <h1 class="snow-title">Snow Day Predictor</h1>
+
+        <p class="snow-subtitle">
+            Wondering if tomorrow will be a snow day?
+            Select your school district to explore
+            the latest weather forecast!
+        </p>
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        <form asp-controller="SnowDayPrediction"
+              asp-action="Results"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <label for="schoolDistrictId"
+                   class="district-label">
+                Select Your School District
+            </label>
+
+            <select name="schoolDistrictId"
+                    id="schoolDistrictId"
+                    class="district-select"
+                    required>
+
+                <option value="">
+                    -- Choose a School District --
+                </option>
+
+                @foreach (var district in Model)
+                {
+                    <option value="@district.SchoolDistrictId">
+                        @district.Name
+                    </option>
+                }
+
+            </select>
+
+            <button type="submit"
+                    class="predict-button">
+                ❄️ Predict My Snow Day
+            </button>
+
+        </form>
+
+        <p class="snow-footer">
+            Powered by NOAA weather forecasts
+            <br />
+            Predictions are estimates, not official
+            school closure announcements.
+        </p>
+
+    </div>
+</div>

@@ -1,0 +1,236 @@
+﻿@model A4SnowDayPredictor_Cutright.Models.SnowDayPredictionViewModel
+
+@{
+    ViewData["Title"] = "Snow Day Results";
+
+    decimal probability = Model.SnowDayProbability;
+
+    string status = probability >= 75
+        ? "High Snow Day Potential!"
+        : probability >= 40
+            ? "Possible Snow Day!"
+            : "School Likely Open";
+
+    string icon = probability >= 75
+        ? "❄️"
+        : probability >= 40
+            ? "🌨️"
+            : "☀️";
+}
+
+<style>
+    .results-page {
+        min-height: 80vh;
+        padding: 55px 20px;
+        background: linear-gradient(135deg, #eef8ff, #dcefff);
+        border-radius: 20px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .results-card {
+        max-width: 750px;
+        margin: auto;
+        padding: 40px;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(70,130,180,0.12);
+        text-align: center;
+    }
+
+    .results-title {
+        font-size: 34px;
+        font-weight: 700;
+        color: #285b85;
+    }
+
+    .district-name {
+        color: #71899c;
+        margin-top: 10px;
+        font-size: 17px;
+    }
+
+    .prediction-box {
+        background: linear-gradient(135deg, #e7f5ff, #d5edff);
+        border-radius: 20px;
+        padding: 35px;
+        margin: 30px 0;
+    }
+
+    .prediction-icon {
+        font-size: 55px;
+    }
+
+    .prediction-number {
+        font-size: 70px;
+        font-weight: 800;
+        color: #397fb3;
+        margin: 10px 0;
+    }
+
+    .prediction-status {
+        color: #285b85;
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    .weather-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .weather-box {
+        background: #f1f9ff;
+        border: 1px solid #dcefff;
+        border-radius: 15px;
+        padding: 20px;
+    }
+
+    .weather-label {
+        color: #71899c;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .weather-value {
+        color: #285b85;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .recommendation-box {
+        margin-top: 30px;
+        padding: 25px;
+        background: #f7fbff;
+        border-radius: 15px;
+        color: #355f80;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 14px 30px;
+        background: #599ed0;
+        color: white;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-button:hover {
+            background: #347caf;
+            color: white;
+        }
+
+    .disclaimer {
+        color: #8ca4b5;
+        font-size: 12px;
+        margin-top: 25px;
+    }
+
+    @@media (max-width: 600px) {
+        .results-card {
+            padding: 25px 18px;
+        }
+
+        .prediction-number {
+            font-size: 55px;
+        }
+
+        .weather-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="results-page">
+    <div class="results-card">
+
+        <h1 class="results-title">❄️ Snow Day Results</h1>
+
+        <p class="district-name">
+            @Model.SelectedSchoolDistrict?.Name
+        </p>
+
+        <div class="prediction-box">
+            <div class="prediction-icon">@icon</div>
+
+            <div class="prediction-number">
+                @probability.ToString("0")%
+            </div>
+
+            <div class="prediction-status">
+                @status
+            </div>
+
+            <p style="color:#71899c; margin-top:12px;">
+                Estimated snow day score
+            </p>
+        </div>
+
+        <h3 style="color:#285b85;">
+            Current Forecast Details
+        </h3>
+
+        @if (Model.Weather != null)
+        {
+            <div class="weather-grid">
+
+                <div class="weather-box">
+                    <div class="weather-label">🌡️ Temperature</div>
+                    <div class="weather-value">
+                        @Model.Weather.Temperature°
+                        @Model.Weather.TemperatureUnit
+                    </div>
+                </div>
+
+                <div class="weather-box">
+                    <div class="weather-label">🌧️ Precipitation Chance</div>
+                    <div class="weather-value">
+                        @(Model.Weather.PrecipitationProbability?.ToString("0") ?? "N/A")%
+                    </div>
+                </div>
+
+                <div class="weather-box">
+                    <div class="weather-label">💨 Wind Speed</div>
+                    <div class="weather-value">
+                        @Model.Weather.WindSpeed
+                        @Model.Weather.WindSpeedUnit
+                    </div>
+                </div>
+
+                <div class="weather-box">
+                    <div class="weather-label">🌨️ Weather Conditions</div>
+                    <div class="weather-value" style="font-size:18px;">
+                        @Model.Weather.WeatherCondition
+                    </div>
+                </div>
+
+            </div>
+
+            <p style="color:#71899c; margin-top:20px;">
+                Forecast period:
+                @Model.Weather.ForecastDate.ToString("MMMM d, yyyy h:mm tt")
+            </p>
+        }
+
+        <div class="recommendation-box">
+            <h4>Our Recommendation</h4>
+            <p>@Model.Recommendation</p>
+        </div>
+
+        <a asp-controller="SnowDayPrediction"
+           asp-action="Index"
+           class="back-button">
+            ❄️ Try Another District
+        </a>
+
+        <p class="disclaimer">
+            Weather data provided by NOAA's National Weather Service.
+            This prediction is an experimental estimate and
+            is not an official school closure announcement.
+        </p>
+
+    </div>
+</div>

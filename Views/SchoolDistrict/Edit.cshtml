@@ -1,0 +1,258 @@
+﻿@model A4SnowDayPredictor_Cutright.Models.SchoolDistrict
+
+@{
+    ViewData["Title"] = "Edit School District";
+}
+
+<style>
+    .edit-page {
+        min-height: 80vh;
+        padding: 50px 20px;
+        background: linear-gradient(135deg, #eef8ff, #dcefff);
+        border-radius: 20px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .edit-card {
+        max-width: 750px;
+        margin: auto;
+        padding: 40px;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(70,130,180,0.12);
+    }
+
+    .edit-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .edit-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .edit-title {
+        color: #285b85;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .edit-subtitle {
+        color: #71899c;
+        font-size: 15px;
+    }
+
+    .edit-divider {
+        border: none;
+        border-top: 1px solid #dcefff;
+        margin: 25px 0;
+    }
+
+    .edit-field {
+        margin-bottom: 22px;
+    }
+
+        .edit-field label {
+            display: block;
+            color: #355f80;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .edit-field input {
+            width: 100%;
+            padding: 13px;
+            background: #f7fbff;
+            border: 1px solid #cde3f5;
+            border-radius: 10px;
+            color: #355f80;
+            font-size: 15px;
+        }
+
+            .edit-field input:focus {
+                outline: none;
+                border-color: #79b9e7;
+                box-shadow: 0 0 0 3px #dcefff;
+                background: white;
+            }
+
+    .edit-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .field-description {
+        color: #71899c;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .edit-actions {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .save-button {
+        background: linear-gradient(135deg, #79b9e7, #4a91c7);
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .save-button:hover {
+            background: #347caf;
+        }
+
+    .back-button {
+        background: #e4f3ff;
+        color: #397fb3;
+        padding: 13px 25px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-button:hover {
+            background: #cde8fc;
+            color: #285b85;
+        }
+
+    @@media (max-width: 768px) {
+        .edit-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .edit-card {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="edit-page">
+    <div class="edit-card">
+
+        <div class="edit-header">
+
+            <div class="edit-icon">✏️</div>
+
+            <h1 class="edit-title">
+                Edit School District
+            </h1>
+
+            <p class="edit-subtitle">
+                Update your school district information below.
+            </p>
+
+        </div>
+
+        <hr class="edit-divider" />
+
+        <form asp-controller="SchoolDistrict"
+              asp-action="Edit"
+              asp-route-id="@Model.SchoolDistrictId"
+              method="post">
+
+            <input type="hidden" asp-for="SchoolDistrictId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <div class="edit-field">
+
+                <label asp-for="Name">
+                    School District Name
+                </label>
+
+                <input asp-for="Name" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="edit-grid">
+
+                <div class="edit-field">
+
+                    <label asp-for="City"></label>
+
+                    <input asp-for="City" />
+
+                    <span asp-validation-for="City"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="edit-field">
+
+                    <label asp-for="State"></label>
+
+                    <input asp-for="State" />
+
+                    <span asp-validation-for="State"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="edit-field">
+
+                <label asp-for="NormalStartTime">
+                    Normal School Start Time
+                </label>
+
+                <input asp-for="NormalStartTime"
+                       type="time"
+                       asp-format="{0:hh\:mm}" />
+
+                <div class="field-description">
+                    Enter the district's regular school start time.
+                </div>
+
+                <span asp-validation-for="NormalStartTime"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <hr class="edit-divider" />
+
+            <div class="edit-actions">
+
+                <a asp-controller="SchoolDistrict"
+                   asp-action="Index"
+                   class="back-button">
+                    ← Back to List
+                </a>
+
+                <button type="submit" class="save-button">
+                    ✓ Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
