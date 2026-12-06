@@ -1,40 +1,206 @@
-﻿@model SchoolDistrict
+﻿@model A4SnowDayPredictor_Cutright.Models.SchoolDistrict
 
-<h1>Add New School District</h1>
+@{
+    ViewData["Title"] = "Add New School District";
+}
 
-<form asp-controller="SchoolDistrict" asp-action="Create" method="post">
+<style>
+    .create-container {
+        background: linear-gradient(135deg, #eaf6fc, #dceefa);
+        padding: 50px 30px;
+        border-radius: 20px;
+        margin: 30px auto;
+        max-width: 1100px;
+    }
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+    .create-card {
+        background: white;
+        max-width: 750px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(68, 130, 170, 0.10);
+    }
+
+    .create-title {
+        color: #285c7d;
+        font-size: 32px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .create-subtitle {
+        color: #75899b;
+        text-align: center;
+        margin-bottom: 35px;
+        font-size: 15px;
+    }
+
+    .create-field {
+        margin-bottom: 22px;
+    }
+
+        .create-field label {
+            display: block;
+            color: #315c73;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .create-field .form-control {
+            background-color: #f5faff;
+            border: 1px solid #d4e5ef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: #315c73;
+            font-size: 15px;
+        }
+
+            .create-field .form-control:focus {
+                background-color: white;
+                border-color: #76b4dc;
+                box-shadow: 0 0 0 3px rgba(118, 180, 220, 0.15);
+            }
+
+    .create-divider {
+        border: 0;
+        border-top: 1px solid #dce9f1;
+        margin: 30px 0;
+    }
+
+    .create-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .back-button {
+        background-color: #edf6fc;
+        color: #397da5;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid #d4e5ef;
+    }
+
+        .back-button:hover {
+            background-color: #dceefa;
+            color: #285c7d;
+        }
+
+    .create-button {
+        background: linear-gradient(135deg, #7abce5, #478fbe);
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .create-button:hover {
+            background: #397da5;
+        }
+</style>
+
+<div class="create-container">
+
+    <div class="create-card">
+
+        <h1 class="create-title">
+            Add New School District
+        </h1>
+
+        <p class="create-subtitle">
+            Enter your school district information to receive
+            personalized school closing recommendations.
+        </p>
+
+        <form asp-controller="SchoolDistrict"
+              asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="create-field">
+                <label asp-for="Name">
+                    School District Name
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="e.g. Upshur County" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="create-field">
+                <label asp-for="City">City</label>
+
+                <input asp-for="City"
+                       class="form-control"
+                       placeholder="e.g. Buckhannon" />
+
+                <span asp-validation-for="City"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="create-field">
+                <label asp-for="State">State</label>
+
+                <input asp-for="State"
+                       class="form-control"
+                       placeholder="e.g. West Virginia" />
+
+                <span asp-validation-for="State"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="create-field">
+                <label asp-for="NormalStartTime">
+                    Normal School Start Time
+                </label>
+
+                <input asp-for="NormalStartTime"
+                       type="time"
+                       class="form-control" />
+
+                <span asp-validation-for="NormalStartTime"
+                      class="text-danger"></span>
+            </div>
+
+            <hr class="create-divider" />
+
+            <div class="create-actions">
+
+                <a asp-controller="SchoolDistrict"
+                   asp-action="Index"
+                   class="back-button">
+                    ← Back to List
+                </a>
+
+                <button type="submit"
+                        class="create-button">
+                    + Create School District
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
-    <div class="mb-3">
-        <label asp-for="City" class="form-label"></label>
-        <input asp-for="City" class="form-control" />
-        <span asp-validation-for="City" class="text-danger"></span>
-    </div>
+</div>
 
-    <div class="mb-3">
-        <label asp-for="State" class="form-label"></label>
-        <input asp-for="State" class="form-control" />
-        <span asp-validation-for="State" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="NormalStartTime" class="form-label"></label>
-        <input asp-for="NormalStartTime" type="time"
-               class="form-control" />
-        <span asp-validation-for="NormalStartTime" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Create School District
-    </button>
-
-    <a asp-action="Index" class="btn btn-secondary">
-        Back to List
-    </a>
-
-</form>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
